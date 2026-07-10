@@ -68,11 +68,8 @@ app.param("identifier", (req, res, next, identifier) => {
 
 app.get("/ping", (_, res) => res.sendStatus(204));
 
-app.get(["/", "/:identifier"], raw({ limit: 0 }), async (req, res) => {
+app.get("/:identifier", raw({ limit: 0 }), async (req, res) => {
   const { identifier } = req.params || {};
-  if (!identifier || typeof identifier !== "string" || identifier.length <= 0) {
-    return res.redirect(pkg.repository.url);
-  };
 
   const [url, ttl] = await redis.multi()
     .hget(cacheKey, identifier)
