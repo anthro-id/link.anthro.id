@@ -80,10 +80,6 @@ app.get("/:identifier", raw({ limit: 0 }), async (req, res) => {
     return res.sendStatus(404);
   };
 
-  if (!isURL(url, { protocols: ["https"] })) {
-    return res.status(400).send("Malformed destination URL.");
-  };
-
   const ttlValue = ttl[0];
 
   return res.setHeader("Cache-Control", generateCacheControlHeader((!ttlValue || ttlValue <= 0) ? undefined : ttlValue)).redirect(302, url);
