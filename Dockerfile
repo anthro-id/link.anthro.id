@@ -1,5 +1,5 @@
 # build
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ RUN npm install --omit=dev
 COPY src ./src
 
 # production
-FROM gcr.io/distroless/nodejs24-debian13
+FROM gcr.io/distroless/nodejs26-debian13
 
 WORKDIR /app
 
